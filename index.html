@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Учебная практика — Программирование микроконтроллеров</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-card: #f7f7f5;
+    --bg-badge: #eeeeeb;
+    --border: rgba(0, 0, 0, 0.1);
+    --border-hover: rgba(0, 0, 0, 0.25);
+    --text: #111110;
+    --text-muted: #5a5a56;
+    --text-subtle: #999993;
+    --accent: #1a56db;
+    --accent-bg: rgba(26, 86, 219, 0.08);
+    --accent-border: rgba(26, 86, 219, 0.22);
+    --tag-bg: #eeeeeb;
+    --tag-text: #444440;
+    --header-bg: rgba(255, 255, 255, 0.88);
+    --shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+
+  [data-theme="dark"] {
+    --bg: #111110;
+    --bg-card: #1a1a18;
+    --bg-badge: #242422;
+    --border: rgba(255, 255, 255, 0.1);
+    --border-hover: rgba(255, 255, 255, 0.25);
+    --text: #f2f2ef;
+    --text-muted: #9e9e98;
+    --text-subtle: #66665f;
+    --accent: #6090f5;
+    --accent-bg: rgba(96, 144, 245, 0.12);
+    --accent-border: rgba(96, 144, 245, 0.28);
+    --tag-bg: #242422;
+    --tag-text: #b8b8b0;
+    --header-bg: rgba(17, 17, 16, 0.88);
+    --shadow: 0 2px 12px rgba(0,0,0,0.3);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+    transition: background 0.25s, color 0.25s;
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--header-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 24px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .logo-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  nav {
+    display: flex;
+    gap: 24px;
+  }
+
+  nav a {
+    font-size: 14px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.18s;
+  }
+
+  nav a:hover {
+    color: var(--text);
+  }
+
+  .theme-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .theme-btn:hover {
+    border-color: var(--border-hover);
+  }
+
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .hero {
+    padding: 72px 0 60px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent);
+    background: var(--accent-bg);
+    border: 1px solid var(--accent-border);
+    padding: 4px 12px;
+    border-radius: 99px;
+    margin-bottom: 22px;
+  }
+
+  .hero h1 {
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: var(--text);
+    max-width: 720px;
+    margin-bottom: 18px;
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    color: var(--text-muted);
+    max-width: 560px;
+    margin-bottom: 36px;
+    line-height: 1.7;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+  }
+
+  .stat-val {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+
+  .stat-lbl {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  section {
+    padding: 64px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sec-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 32px;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .sec-num {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .sec-title {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .sec-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  }
+
+  .card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+
+  .video-wrap {
+    position: relative;
+    aspect-ratio: 16/9;
+    background: #0d0d0d;
+    overflow: hidden;
+  }
+
+  .video-wrap video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .card-body {
+    padding: 18px 20px 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .card-num {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-subtle);
+    margin-bottom: 5px;
+    letter-spacing: 0.04em;
+  }
+
+  .card-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 7px;
+  }
+
+  .card-desc {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    line-height: 1.55;
+    margin-bottom: 14px;
+  }
+
+  .tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+  }
+
+  .scheme-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 20px;
+  }
+
+  .scheme-img {
+    position: relative;
+    aspect-ratio: 16/10;
+    background: #181816;
+    overflow: hidden;
+    cursor: zoom-in;
+  }
+
+  .scheme-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.3s;
+  }
+
+  .card:hover .scheme-img img {
+    transform: scale(1.02);
+  }
+
+  .zoom-hint {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: rgba(0,0,0,0.65);
+    color: #fff;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    pointer-events: none;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  .about-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+  }
+
+  .about-card h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+
+  .about-card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  footer {
+    padding: 32px 0;
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-subtle);
+  }
+
+  /* Лайтбокс для увеличения схем */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(0, 0, 0, 0.85);
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    cursor: zoom-out;
+  }
+
+  .lightbox.open {
+    display: flex;
+  }
+
+  .lightbox img {
+    max-width: 95%;
+    max-height: 90vh;
+    border-radius: 10px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  }
+
+  @media (max-width: 640px) {
+    nav {
+      display: none;
+    }
+    .scheme-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+<script>
+  (function() {
+    const saved = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const theme = saved || (prefersDark ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#">
+      <span class="logo-dot"></span>
+      <span>Учебная практика · МК</span>
+    </a>
+    <div class="header-right">
+      <nav>
+        <a href="#works">Проекты</a>
+        <a href="#schemes">Схемы</a>
+        <a href="#about">О практике</a>
+      </nav>
+      <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="Переключить тему">🌙</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="hero">
+    <div class="hero-badge">Университет «Туран» · RPO 254 · Учебная практика</div>
+    <h1>Программирование микроконтроллеров</h1>
+    <p class="hero-sub">
+      Практические работы по сборке электронных схем и программированию на платформе Arduino.
+      Руководитель практики — <strong>Исмаилова Р.С.</strong>
+    </p>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-val">6</div>
+        <div class="stat-lbl">Видеопроектов</div>
+      </div>
+      <div>
+        <div class="stat-val">2</div>
+        <div class="stat-lbl">Схемы и симуляции</div>
+      </div>
+      <div>
+        <div class="stat-val">Arduino</div>
+        <div class="stat-lbl">Платформа</div>
+      </div>
+      <div>
+        <div class="stat-val">Tinkercad / Wokwi</div>
+        <div class="stat-lbl">Симуляторы</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- РАЗДЕЛ 01: ВИДЕОПРОЕКТЫ -->
+  <section id="works">
+    <div class="sec-header">
+      <div>
+        <div class="sec-num">Раздел 01</div>
+        <div class="sec-title">Мои проекты</div>
+      </div>
+      <div class="sec-desc">6 практических работ — реальная сборка и демонстрация</div>
+    </div>
+
+    <div class="video-grid">
+
+      <div class="card">
+        <div class="video-wrap">
+          <video controls preload="metadata" src="video1.mp4"></video>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-num">01 · Пинг-понг</div>
+            <div class="card-title">Игра пинг-понг на Arduino</div>
+            <div class="card-desc">Реализация классической аркадной игры с управлением двумя игроками и световой индикацией.</div>
+          </div>
+          <div class="tags">
+            <span class="tag">Arduino Uno</span>
+            <span class="tag">Кнопки</span>
+            <span class="tag">Светодиоды</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="video-wrap">
+          <video controls preload="metadata" src="video2.mp4"></video>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-num">02 · Светофор</div>
+            <div class="card-title">Умный светофор с кнопкой</div>
+            <div class="card-desc">Автоматическое переключение фаз движения и пешеходный переход по нажатию кнопки.</div>
+          </div>
+          <div class="tags">
+            <span class="tag">Arduino Uno</span>
+            <span class="tag">Таймеры</span>
+            <span class="tag">LED</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="video-wrap">
+          <video controls preload="metadata" src="video3.mp4"></video>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-num">03 · Дальномер</div>
+            <div class="card-title">Ультразвуковой парктроник</div>
+            <div class="card-desc">Измерение расстояния до препятствия с помощью датчика HC-SR04 и звуковая сигнализация.</div>
+          </div>
+          <div class="tags">
+            <span class="tag">HC-SR04</span>
+            <span class="tag">Зуммер</span>
+            <span class="tag">ШИМ</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="video-wrap">
+          <video controls preload="metadata" src="video4.mp4"></video>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-num">04 · Сервопривод</div>
+            <div class="card-title">Управление углом поворота</div>
+            <div class="card-desc">Плавное позиционирование сервопривода SG90 с помощью потенциометра в реальном времени.</div>
+          </div>
+          <div class="tags">
+            <span class="tag">Servo.h</span>
+            <span class="tag">Потенциометр</span>
+            <span class="tag">АЦП</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="video-wrap">
+          <video controls preload="metadata" src="video5.mp4"></video>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-num">05 · Метеостанция</div>
+            <div class="card-title">Мониторинг температуры и влажности</div>
+            <div class="card-desc">Считывание показателей окружающей среды с датчика DHT11 и вывод данных на LCD-дисплей.</div>
+          </div>
+          <div class="tags">
+            <span class="tag">DHT11</span>
+            <span class="tag">LCD 1602</span>
+            <span class="tag">I2C</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="video-wrap">
+          <video controls preload="metadata" src="video6.mp4"></video>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-num">06 · Освещение</div>
+            <div class="card-title">Автоматический ночник</div>
+            <div class="card-desc">Включение подсветки при снижении уровня освещённости на основе показаний фоторезистора.</div>
+          </div>
+          <div class="tags">
+            <span class="tag">Фоторезистор</span>
+            <span class="tag">AnalogRead</span>
+            <span class="tag">Датчик света</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- РАЗДЕЛ 02: СХЕМЫ И СИМУЛЯЦИИ -->
+  <section id="schemes">
+    <div class="sec-header">
+      <div>
+        <div class="sec-num">Раздел 02</div>
+        <div class="sec-title">Схемы и симуляции</div>
+      </div>
+      <div class="sec-desc">Принципиальные схемы подключения в Tinkercad и Wokwi</div>
+    </div>
+
+    <div class="scheme-grid">
+      <div class="card">
+        <div class="scheme-img" onclick="openLightbox('scheme1.png')">
+          <img src="scheme1.png" alt="Схема подключения в Tinkercad">
+          <span class="zoom-hint">Нажмите для увеличения</span>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-num">Схема 01 · Tinkercad</div>
+            <div class="card-title">Макетная сборка цепи</div>
+            <div class="card-desc">Виртуальная отладка компонентов, проверка номиналов резисторов и логики работы скетча перед сборкой.</div>
+          </div>
+          <div class="tags">
+            <span class="tag">Tinkercad</span>
+            <span class="tag">Симуляция</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="scheme-img" onclick="openLightbox('scheme2.png')">
+          <img src="scheme2.png" alt="Схема подключения в Wokwi">
+          <span class="zoom-hint">Нажмите для увеличения</span>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-num">Схема 02 · Wokwi</div>
+            <div class="card-title">Схема подключения модулей</div>
+            <div class="card-desc">Распиновка цифровых и аналоговых портов микроконтроллера для взаимодействия с периферией.</div>
+          </div>
+          <div class="tags">
+            <span class="tag">Wokwi</span>
+            <span class="tag">Схемотехника</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- РАЗДЕЛ 03: О ПРАКТИКЕ -->
+  <section id="about" style="border-bottom: none;">
+    <div class="sec-header">
+      <div>
+        <div class="sec-num">Раздел 03</div>
+        <div class="sec-title">О практике</div>
+      </div>
+      <div class="sec-desc">Итоги и освоенные навыки</div>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-card">
+        <h3>Цель практики</h3>
+        <p>Освоение базовых принципов проектирования электронных устройств, работы с цифровыми и аналоговыми сигналами, а также написания программ на языке C++ для Arduino.</p>
+      </div>
+      <div class="about-card">
+        <h3>Инструменты и среда</h3>
+        <p>Разработка и прошивка выполнялись в Arduino IDE, предварительное тестирование и отладка схем проводились в онлайн-симуляторах Tinkercad и Wokwi.</p>
+      </div>
+      <div class="about-card">
+        <h3>Организация</h3>
+        <p>Университет «Туран», группа RPO 254. Руководитель учебной практики — Исмаилова Р.С.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="container">
+    Учебная практика · Программирование микроконтроллеров · Университет «Туран» · 2026
+  </div>
+</footer>
+
+<!-- Модальное окно для просмотра схем -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lightboxImg" src="" alt="Увеличенная схема">
+</div>
+
+<script>
+  function updateThemeIcon(theme) {
+    const btn = document.getElementById('themeBtn');
+    btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+  }
+
+  function toggleTheme() {
+    const current = document.documentElement.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    updateThemeIcon(next);
+  }
+
+  function openLightbox(src) {
+    const lb = document.getElementById('lightbox');
+    const img = document.getElementById('lightboxImg');
+    img.src = src;
+    lb.classList.add('open');
+  }
+
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+
+  updateThemeIcon(document.documentElement.getAttribute('data-theme'));
+</script>
+
+</body>
+</html>
